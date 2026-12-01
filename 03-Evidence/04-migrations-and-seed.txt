@@ -1,0 +1,43 @@
+$ uv run alembic upgrade head
+INFO  [alembic.runtime.migration] Running upgrade  -> 61f6566ac67c, create users tickets comments
+
+$ uv run alembic current
+61f6566ac67c (head)
+
+$ uv run alembic check
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+No new upgrade operations detected.
+
+$ uv run python -m ticket_api.seed
+Seeded.
+
+$ uv run python -m ticket_api.seed
+Database already has users; nothing changed.
+
+$ sqlite3 /private/tmp/claude-501/-Users-vamsi-Documents/7459a8fa-957d-444f-b017-db53b58d35ad/scratchpad/day10doc.db select name from sqlite_master where type='table' order by 1 select status, priority, count(*) from tickets group by 1,2
+alembic_version
+comments
+tickets
+users
+closed|medium|1
+in_progress|high|1
+in_progress|medium|1
+open|high|1
+open|low|2
+open|medium|1
+resolved|low|1
+
+$ uv run alembic downgrade base
+INFO  [alembic.runtime.migration] Running downgrade 61f6566ac67c -> , create users tickets comments
+
+$ uv run alembic upgrade head
+INFO  [alembic.runtime.migration] Running upgrade  -> 61f6566ac67c, create users tickets comments
+
+$ uv run python -m ticket_api.seed
+Seeded.
+

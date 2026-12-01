@@ -1,0 +1,28 @@
+$ curl http://127.0.0.1:8010/tickets?status=open&priority=low&limit=1
+{"items":[{"id":8,"title":"Keyboard keys stick","description":"Space and Enter stick.","status":"open","priority":"low","requester_id":2,"allowed_transitions":["in_progress","closed"],"created_at":"2026-12-01T14:13:23.961878Z","updated_at":"2026-12-01T14:13:23.961879Z"}],"total":2,"limit":1,"offset":0}
+200 application/json
+
+$ curl http://127.0.0.1:8010/tickets?limit=0
+{"type":"/problems/validation","title":"Validation error","status":422,"detail":"Check the listed fields.","errors":[{"field":"limit","message":"Input should be greater than or equal to 1"}]}
+422 application/problem+json
+
+$ curl http://127.0.0.1:8010/tickets/99
+{"type":"/problems/not-found","title":"Not found","status":404,"detail":"Ticket 99 was not found."}
+404 application/problem+json
+
+$ curl -X PATCH http://127.0.0.1:8010/tickets/6/status -H Content-Type: application/json -d {"status":"open"}
+{"type":"/problems/conflict","title":"Conflict","status":409,"detail":"Status cannot change from closed to open."}
+409 application/problem+json
+
+$ curl -X POST http://127.0.0.1:8010/tickets -H Content-Type: application/json -d {"title":"ab","description":" ","requester_id":1}
+{"type":"/problems/validation","title":"Validation error","status":422,"detail":"Check the listed fields.","errors":[{"field":"title","message":"String should have at least 3 characters"},{"field":"description","message":"String should have at least 1 character"}]}
+422 application/problem+json
+
+$ curl -X PATCH http://127.0.0.1:8010/tickets/1/status -H Content-Type: application/json -d {"status":"in_progress"}
+{"id":1,"title":"Laptop does not start","description":"The power light blinks twice.","status":"in_progress","priority":"high","requester_id":1,"allowed_transitions":["open","resolved"],"created_at":"2026-12-01T14:13:23.961868Z","updated_at":"2026-12-01T14:13:30.529697Z"}
+200 application/json
+
+$ curl -G http://127.0.0.1:8010/tickets --data-urlencode status=open' OR '1'='1
+{"type":"/problems/validation","title":"Validation error","status":422,"detail":"Check the listed fields.","errors":[{"field":"status","message":"Input should be 'open', 'in_progress', 'resolved' or 'closed'"}]}
+422 application/problem+json
+
