@@ -1,0 +1,82 @@
+$ uv run pytest -v --cov=ticket_api
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/vamsi/Documents/Full-Stack-Training/Day-10-FS02/01-Code/ticket-api/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/vamsi/Documents/Full-Stack-Training/Day-10-FS02/01-Code/ticket-api
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, anyio-4.16.0
+collecting ... collected 48 items
+
+tests/test_tickets.py::test_create_returns_201_location_and_defaults PASSED [  2%]
+tests/test_tickets.py::test_create_rejects_invalid_fields[changes0-title] PASSED [  4%]
+tests/test_tickets.py::test_create_rejects_invalid_fields[changes1-title] PASSED [  6%]
+tests/test_tickets.py::test_create_rejects_invalid_fields[changes2-title] PASSED [  8%]
+tests/test_tickets.py::test_create_rejects_invalid_fields[changes3-description] PASSED [ 10%]
+tests/test_tickets.py::test_create_rejects_invalid_fields[changes4-priority] PASSED [ 12%]
+tests/test_tickets.py::test_create_rejects_invalid_fields[changes5-status] PASSED [ 14%]
+tests/test_tickets.py::test_create_with_unknown_requester_is_404 PASSED  [ 16%]
+tests/test_tickets.py::test_missing_ticket_is_404_everywhere PASSED      [ 18%]
+tests/test_tickets.py::test_filters_and_pagination PASSED                [ 20%]
+tests/test_tickets.py::test_list_rejects_bad_query[status=bad] PASSED    [ 22%]
+tests/test_tickets.py::test_list_rejects_bad_query[priority=bad] PASSED  [ 25%]
+tests/test_tickets.py::test_list_rejects_bad_query[limit=0] PASSED       [ 27%]
+tests/test_tickets.py::test_list_rejects_bad_query[limit=101] PASSED     [ 29%]
+tests/test_tickets.py::test_list_rejects_bad_query[offset=-1] PASSED     [ 31%]
+tests/test_tickets.py::test_sql_in_filter_is_rejected_and_in_text_is_stored_as_text PASSED [ 33%]
+tests/test_tickets.py::test_update_changes_only_sent_fields PASSED       [ 35%]
+tests/test_tickets.py::test_update_rejects_invalid_bodies[body0] PASSED  [ 37%]
+tests/test_tickets.py::test_update_rejects_invalid_bodies[body1] PASSED  [ 39%]
+tests/test_tickets.py::test_update_rejects_invalid_bodies[body2] PASSED  [ 41%]
+tests/test_tickets.py::test_update_rejects_invalid_bodies[body3] PASSED  [ 43%]
+tests/test_tickets.py::test_all_16_status_changes[open-open] PASSED      [ 45%]
+tests/test_tickets.py::test_all_16_status_changes[open-in_progress] PASSED [ 47%]
+tests/test_tickets.py::test_all_16_status_changes[open-resolved] PASSED  [ 50%]
+tests/test_tickets.py::test_all_16_status_changes[open-closed] PASSED    [ 52%]
+tests/test_tickets.py::test_all_16_status_changes[in_progress-open] PASSED [ 54%]
+tests/test_tickets.py::test_all_16_status_changes[in_progress-in_progress] PASSED [ 56%]
+tests/test_tickets.py::test_all_16_status_changes[in_progress-resolved] PASSED [ 58%]
+tests/test_tickets.py::test_all_16_status_changes[in_progress-closed] PASSED [ 60%]
+tests/test_tickets.py::test_all_16_status_changes[resolved-open] PASSED  [ 62%]
+tests/test_tickets.py::test_all_16_status_changes[resolved-in_progress] PASSED [ 64%]
+tests/test_tickets.py::test_all_16_status_changes[resolved-resolved] PASSED [ 66%]
+tests/test_tickets.py::test_all_16_status_changes[resolved-closed] PASSED [ 68%]
+tests/test_tickets.py::test_all_16_status_changes[closed-open] PASSED    [ 70%]
+tests/test_tickets.py::test_all_16_status_changes[closed-in_progress] PASSED [ 72%]
+tests/test_tickets.py::test_all_16_status_changes[closed-resolved] PASSED [ 75%]
+tests/test_tickets.py::test_all_16_status_changes[closed-closed] PASSED  [ 77%]
+tests/test_users_comments_contract.py::test_health PASSED                [ 79%]
+tests/test_users_comments_contract.py::test_users_are_listed_and_email_is_unique PASSED [ 81%]
+tests/test_users_comments_contract.py::test_comments_are_added_in_order PASSED [ 83%]
+tests/test_users_comments_contract.py::test_database_enforces_foreign_keys_and_status PASSED [ 85%]
+tests/test_users_comments_contract.py::test_seed_runs_once_with_example_addresses PASSED [ 87%]
+tests/test_users_comments_contract.py::test_migrations_upgrade_and_downgrade_on_an_empty_database PASSED [ 89%]
+tests/test_users_comments_contract.py::test_unexpected_error_hides_details PASSED [ 91%]
+tests/test_users_comments_contract.py::test_unknown_route_uses_problem_details PASSED [ 93%]
+tests/test_users_comments_contract.py::test_implementation_matches_the_contract PASSED [ 95%]
+tests/test_users_comments_contract.py::test_exported_openapi_is_current PASSED [ 97%]
+tests/test_users_comments_contract.py::test_no_cors_headers_by_default PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/vamsi/Documents/Full-Stack-Training/Day-10-FS02/01-Code/ticket-api/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.16-final-0 _______________
+
+Name                         Stmts   Miss  Cover
+------------------------------------------------
+src/ticket_api/__init__.py       0      0   100%
+src/ticket_api/database.py      20      2    90%
+src/ticket_api/errors.py        42      0   100%
+src/ticket_api/main.py         104      1    99%
+src/ticket_api/models.py        39      0   100%
+src/ticket_api/schemas.py       73      0   100%
+src/ticket_api/seed.py          22      2    91%
+------------------------------------------------
+TOTAL                          300      5    98%
+======================== 48 passed, 1 warning in 1.01s =========================
+$ uv run ruff check .
+All checks passed!
