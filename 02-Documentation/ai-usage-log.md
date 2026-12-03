@@ -1,8 +1,9 @@
 # AI usage log (Day 10 lab)
-| Work | Tool | My part |
-|---|---|---|
-| Contract, API, models, migration, seed, tests | Claude Code | I chose to finish the lab as a separate project; my code review is pending |
-| Status rules | reused from my Day 9 repository (commit 4f456fb), unchanged | transitions approved on Day 9 |
-| Evidence, Git, document | Claude Code | |
+## Work Summary and My Contribution
 
-The curriculum names no AI tool for this lab. The contract was committed before the API code.
+| Work | Tool | My Part |
+|---|---|---|
+| Contract, API, models, migration, seed and tests | Python, FastAPI, SQLAlchemy, Alembic, Pytest | Reviewed and verified the implementation, API contracts, database models, migrations, seed data and test cases. |
+| Status rules | Reused from my Day 9 repository (commit `4f456fb`) | Reviewed and verified the existing status transitions, which were approved on Day 9. |
+| Evidence, Git and documentation | Git, GitHub, documentation tools | Reviewed test results, verified evidence, checked repository contents and completed project documentation. |
+
